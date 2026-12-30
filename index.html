@@ -103,6 +103,10 @@ html{background:var(--bg)}body>*:not(#desk):not(script){display:none!important}b
 @keyframes sky{to{background-position:100% 100%}}@keyframes float{to{transform:translateY(-16px)}}@keyframes turn{to{transform:rotate(360deg)}}
 @keyframes drift{to{transform:translateY(-120vh) rotate(360deg)}}@keyframes walk{to{left:100%}}
 .links{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:12px}.links a{background:var(--ink);color:#fff;text-decoration:none;font-weight:800;border-radius:99px;padding:10px 16px}.credit{text-align:center}
+nav{flex-wrap:wrap;row-gap:0}
+.sig{flex:0 0 100%;display:flex;justify-content:center;align-items:center;gap:12px;font-size:11px;font-weight:700;color:#bbb}.sig a{color:var(--pink);text-decoration:none;padding:5px 2px}
+#sheet .sig{margin-top:12px;color:var(--mute)}#sheet .sig a,#story .sig a{color:var(--ink);text-decoration:underline}#story .sig{color:var(--ink)}
+main{padding-bottom:28px}#fab svg{flex:none}
 </style></head><body>
 <div id="splash" aria-hidden="true"><svg viewBox="0 0 44 44"><path d="M22 3c6 0 8 5 7 9 4-3 11-1 12 5s-4 8-8 8c4 2 5 9 0 13s-9 1-11-3c-2 4-7 7-11 3s-4-11 0-13c-4 0-9-2-8-8s8-8 12-5c-1-4 1-9 7-9z"/><circle cx="22" cy="23" r="5" fill="#f8de72"/></svg><b>Fitness Tracker</b></div>
 <header class="row"><svg class="logo" viewBox="0 0 44 44"><path d="M22 3c6 0 8 5 7 9 4-3 11-1 12 5s-4 8-8 8c4 2 5 9 0 13s-9 1-11-3c-2 4-7 7-11 3s-4-11 0-13c-4 0-9-2-8-8s8-8 12-5c-1-4 1-9 7-9z"/><circle cx="22" cy="23" r="5" fill="#f8de72"/></svg><div class="grow"><h1>Fitness Tracker</h1><small id="hello"></small></div>
@@ -238,6 +242,7 @@ function bloom(){requestAnimationFrame(()=>requestAnimationFrame(()=>document.qu
 function party(){for(let i=0;i<40;i++){const s=document.createElement('span');s.className='pop';s.style.left=Math.random()*95+'vw';s.style.animationDelay=Math.random()+'s';document.body.append(s);setTimeout(()=>s.remove(),3500)}}
 const flowCard=(i,no)=>{const [title,color,steps]=FLOW[i];return `<div class="card ${color}"><button class="fold row" data-a="fold" data-v="${i}" aria-expanded="${!!open[i]}"><span class="step">${no}</span><span class="grow">${title}<br><small>5 menit</small></span><span>${open[i]?'Tutup':'Lihat'}</span></button>${open[i]?steps.map(([a,b])=>`<div class="line">${a}<span>${b}</span></div>`).join(''):''}</div>`};
 
+const SIG='<div class="sig"><span>© 2026 rania-n</span><a href="https://github.com/rania-n" target="_blank" rel="noopener">GitHub</a><a href="mailto:ranianuril210@gmail.com">Email</a><a href="https://instagram.com/raaniaa.n" target="_blank" rel="noopener">Instagram</a></div>';
 const danger=(a,label)=>`<button data-a="${a}">${armed===a?'Yakin?':label}</button>`;
 const VIEW={
 latihan(){const xs=list(),p=dayP(),future=iso(dateAt(week,day))>iso(now);
@@ -263,11 +268,11 @@ profil(){const b0=S.body[0],m=b0?(b0.tb/100)**2:0;
  return `<div class="card yellow"><h3>Badanku</h3>${b0?`<div class="row" style="margin-top:12px"><div class="grow"><small>Berat</small><h1>${b0.bb} kg</h1></div><div class="grow"><small>Tinggi</small><h1>${b0.tb} cm</h1></div></div><p>Berat minimal sehat ${(18.5*m).toFixed(1)} kg, rentang normal sampai ${(25*m).toFixed(1)} kg (dewasa).</p>`:'<small>Belum ada catatan.</small>'}</div>
 <div class="card"><h3>Catat baru</h3><div class="row" style="margin:12px 0"><input id="bb" type="number" inputmode="decimal" placeholder="Berat kg"><input id="tb" type="number" inputmode="decimal" placeholder="Tinggi cm" value="${b0?.tb||''}"></div><button class="dark" data-a="body" style="width:100%">Simpan</button>${S.body.slice(0,6).map((b,i)=>`<div class="line">${esc(b.date)}, ${b.bb} kg${danger('rm:'+i,'Hapus')}</div>`).join('')}</div>
 <div class="card"><h3>Program dan cadangan</h3><p>Ulang program menjadikan minggu ini Minggu 1.</p><div class="row" style="flex-wrap:wrap;margin-top:10px">${danger('restart','Ulang program')}<button data-x="backup">Unduh cadangan</button>${lastWeek()>=0&&S.opened?.[iso(dateAt(lastWeek(),0))]?`<button data-x="pdf" data-v="${lastWeek()}">PDF rekap terakhir</button>`:''}</div><p style="margin-top:12px"><small>Pulihkan dari file cadangan</small><input type="file" accept=".json" id="restore"></p></div>
-<div class="card pink"><h3>Akun</h3><small id="status">${status}</small>${!db?'<p>Isi URL dan key Supabase di file untuk menyalakan database.</p>':user?`<div class="row"><span class="grow">${esc(user.email)}</span><button data-a="out">Keluar</button></div>`:'<input id="em" type="email" placeholder="Email" autocomplete="username" style="margin:10px 0"><input id="pw" type="password" placeholder="Password" autocomplete="current-password"><button class="dark" data-a="in" style="width:100%;margin-top:10px">Masuk</button>'}</div>${user?'':`<div class="card credit"><p><b>© 2026 rania-n</b>. Hak cipta dilindungi.</p><div class="links"><a href="https://github.com/rania-n" target="_blank" rel="noopener">GitHub</a><a href="mailto:ranianuril210@gmail.com">Email</a><a href="https://instagram.com/raaniaa.n" target="_blank" rel="noopener">Instagram</a></div></div>`}`}};
+<div class="card pink"><h3>Akun</h3><small id="status">${status}</small>${!db?'<p>Isi URL dan key Supabase di file untuk menyalakan database.</p>':user?`<div class="row"><span class="grow">${esc(user.email)}</span><button data-a="out" style="background:#c4314b;color:#fff">Keluar</button></div>`:'<input id="em" type="email" placeholder="Email" autocomplete="username" style="margin:10px 0"><input id="pw" type="password" placeholder="Password" autocomplete="current-password"><button class="dark" data-a="in" style="width:100%;margin-top:10px">Masuk</button>'}</div>`}};
 
 function render(){
  $('#app').innerHTML=VIEW[tab]();
- $('#nav').innerHTML=[['latihan','Latihan','M4 11l8-7 8 7v9H4z'],['target','Target','M6 21V4h13l-3 4 3 4H6'],['profil','Aku','M12 12a4 4 0 100-8 4 4 0 000 8zm-7 9c1-8 13-8 14 0']].map(([t,n,d])=>`<button data-a="tab" data-v="${t}" class="row ${tab===t?'on':''}" style="justify-content:center;gap:6px"><svg class="ic" viewBox="0 0 24 24"><path d="${d}"/></svg>${n}</button>`).join('');
+ $('#nav').innerHTML=[['latihan','Latihan','M4 11l8-7 8 7v9H4z'],['target','Target','M6 21V4h13l-3 4 3 4H6'],['profil','Aku','M12 12a4 4 0 100-8 4 4 0 000 8zm-7 9c1-8 13-8 14 0']].map(([t,n,d])=>`<button data-a="tab" data-v="${t}" class="row ${tab===t?'on':''}" style="justify-content:center;gap:6px"><svg class="ic" viewBox="0 0 24 24"><path d="${d}"/></svg>${n}</button>`).join('')+SIG;
  bloom();$('#hello').textContent=new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long'});
 }
 document.addEventListener('click',async e=>{
@@ -321,7 +326,7 @@ function sheet(){const timer=Q.mode==='timer',run=!!Q.start,pick=timer&&!run;
 ${Q.done?'<h3 style="margin-top:12px">Waktu habis!</h3>':''}
 ${pick?`<div class="row"><label><input id="qm" type="number" inputmode="numeric" min="0" max="99" value="${Math.floor(Q.len/60)}"><small>menit</small></label><label><input id="qs" type="number" inputmode="numeric" min="0" max="59" value="${Q.len%60}"><small>detik</small></label></div>
 <div class="row">${[30,60,90,300].map(n=>`<button data-x="len" data-v="${n}">${clockOf(n)}</button>`).join('')}</div>`:`<span id="t">${qShow()}</span>`}
-<div class="row">${run?(timer?'<button class="red" data-x="zero">Batal</button>':'<button class="red" data-x="pause">Stop</button>'):`<button class="grn" data-x="go">${!timer&&Q.acc?'Lanjut':'Mulai'}</button>${!timer&&Q.acc?'<button class="red" data-x="zero">Reset</button>':''}`}<button data-x="hide">Tutup</button></div></div>`}
+<div class="row">${run?(timer?'<button class="red" data-x="zero">Batal</button>':'<button class="red" data-x="pause">Stop</button>'):`<button class="grn" data-x="go">${!timer&&Q.acc?'Lanjut':'Mulai'}</button>${!timer&&Q.acc?'<button class="red" data-x="zero">Reset</button>':''}`}<button data-x="hide">Tutup</button></div>${SIG}</div>`}
 setInterval(()=>{if(Q.start&&Q.mode==='timer'&&qSec()>=Q.len){Q.start=0;Q.acc=0;Q.done=true;[0,.35,.7,1.05].forEach(t=>tone(988,t,.25,.25));sheet();$('#sheet').classList.add('open')}
  if(Q.start&&$('#t'))$('#t').textContent=qShow();face()},200);
 $('#fab').onclick=()=>{sheet();$('#sheet').classList.add('open');tone(600)};
@@ -336,7 +341,7 @@ const slides=w=>{const s=stats(w);const prev=w?stats(w-1):null,hist=history().fi
 ['#bcd0f2',`<p>Kamu aktif</p><h1>${s.active} hari</h1><p>${s.full} dari 4 sesi inti penuh</p>`],
 ['#d3ee9c',`<p>Total menahan</p><h1>${clockOf(s.hold)}</h1><p>${s.reps} repetisi. Hang terbaik ${clockOf(s.hang)}, plank ${clockOf(s.plank)}</p>`],
 ['#f8de72',`<p>Back ${s.back}%, Glutes ${s.glute}%</p>${advice(w).slice(0,3).map(t=>`<p>${t}</p>`).join('')}`],['#fbf5e4',compare],['#f8bfe0',past]]};
-function slide(){const all=slides(story.w),[c,html]=all[story.i],last=story.i===all.length-1;const el=$('#story');el.style.background=c;el.innerHTML=html+`${last?`<button data-x="pdf" data-v="${story.w}">Unduh PDF</button>`:''}<button class="dark" data-x="next">${last?'Selesai':'Lanjut'}</button>`;el.scrollTop=0;el.classList.add('open');tone(500+story.i*120);tone(750+story.i*120,.1)}
+function slide(){const all=slides(story.w),[c,html]=all[story.i],last=story.i===all.length-1;const el=$('#story');el.style.background=c;el.innerHTML=html+`${last?`<button data-x="pdf" data-v="${story.w}">Unduh PDF</button>`:''}<button class="dark" data-x="next">${last?'Selesai':'Lanjut'}</button>`+SIG;el.scrollTop=0;el.classList.add('open');tone(500+story.i*120);tone(750+story.i*120,.1)}
 function pdf(w){if(!window.jspdf)return alert('PDF butuh internet. Coba Reload.');const s=stats(w),c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d');
  const g=x.createLinearGradient(0,0,1080,1920);g.addColorStop(0,'#f8bfe0');g.addColorStop(.5,'#bcd0f2');g.addColorStop(1,'#d3ee9c');x.fillStyle=g;x.fillRect(0,0,1080,1920);
  x.fillStyle='#ffffff66';for(const[a,b,r]of[[960,150,190],[80,800,130],[1000,1500,220]]){x.beginPath();x.arc(a,b,r,0,7);x.fill()}
